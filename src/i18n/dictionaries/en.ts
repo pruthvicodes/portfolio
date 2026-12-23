@@ -71,7 +71,7 @@ export const en = {
     contact: "Contact",
     privacyTitle: "Privacy policy",
     privacy: [
-      "This website is hosted by [hosting provider, e.g. Vercel Inc.]. When you visit it, the host processes technical data such as your IP address, browser type and time of access in server logs, to deliver the site and keep it secure (Art. 6(1)(f) GDPR).",
+      "This website is hosted by Vercel Inc. (USA). When you visit it, the host processes technical data such as your IP address, browser type and time of access in server logs, to deliver the site and keep it secure (Art. 6(1)(f) GDPR).",
       "This site uses no tracking or advertising cookies. It stores one small cookie (NEXT_LOCALE) to remember your language choice.",
       "If you email me, I use your message only to reply to you.",
       "You have the right to access, correct or delete your personal data, and to lodge a complaint with a data protection authority. To use these rights, contact me at the email address above.",

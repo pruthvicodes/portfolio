@@ -73,7 +73,7 @@ export const de: Dictionary = {
     contact: "Kontakt",
     privacyTitle: "Datenschutzerklärung",
     privacy: [
-      "Diese Website wird bei [Hosting-Anbieter, z. B. Vercel Inc.] gehostet. Beim Besuch verarbeitet der Anbieter technische Daten wie IP-Adresse, Browsertyp und Zugriffszeit in Server-Logs, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO).",
+      "Diese Website wird bei Vercel Inc. (USA) gehostet. Beim Besuch verarbeitet der Anbieter technische Daten wie IP-Adresse, Browsertyp und Zugriffszeit in Server-Logs, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO).",
       "Diese Website verwendet keine Tracking- oder Werbe-Cookies. Sie speichert nur ein kleines Cookie (NEXT_LOCALE), um Ihre Sprachwahl zu merken.",
       "Wenn Sie mir eine E-Mail schreiben, nutze ich Ihre Nachricht nur, um Ihnen zu antworten.",
       "Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten sowie auf Beschwerde bei einer Datenschutzaufsichtsbehörde. Wenden Sie sich dazu an die oben genannte E-Mail-Adresse.",
