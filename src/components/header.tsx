@@ -8,6 +8,7 @@ import { LanguageSwitcher } from "./language-switcher";
 
 export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
   const links = [
+    { href: `/${lang}#home`, label: t.nav.home },
     { href: `/${lang}#projects`, label: t.nav.projects },
     // Research and Experience links are shown only when those lists have entries.
     ...(research.length > 0 ? [{ href: `/${lang}#research`, label: t.nav.research }] : []),

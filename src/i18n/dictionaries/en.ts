@@ -6,6 +6,7 @@ export const en = {
       "Final-year AI & Data Science student in Pune building end-to-end machine learning applications in healthcare and finance. Preparing for a Master's degree in Germany.",
   },
   nav: {
+    home: "Home",
     projects: "Projects",
     research: "Research",
     experience: "Experience",

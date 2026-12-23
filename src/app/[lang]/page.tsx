@@ -18,7 +18,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:pt-16">
+      <section id="home" className="mx-auto grid max-w-6xl scroll-mt-8 items-center gap-12 px-6 pb-24 pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:pt-16">
         <div className="flex flex-col gap-5">
           <p className="text-xs uppercase tracking-[0.08em] text-muted">{t.hero.eyebrow}</p>
           <h1 className="text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
@@ -35,15 +35,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
         {profile.photo && (
-          // Round photo with an orange ring. The width sets the size: 260px on phones, 360px on large screens.
-          <div className="mx-auto w-[min(260px,75vw)] rounded-full border-[6px] border-accent p-2 md:w-[300px] lg:w-[360px]">
+          // The whole photo (not cropped) in a rounded frame with an orange border.
+          // The width sets the size: 260px on phones, 340px on large screens.
+          <div className="mx-auto w-[min(260px,75vw)] rounded-[2rem] border-[6px] border-accent p-2 md:w-[300px] lg:w-[340px]">
             <Image
               src={profile.photo.src}
               alt={profile.photo.alt[lang]}
               preload
               placeholder="blur"
-              sizes="(min-width: 1024px) 360px, (min-width: 768px) 300px, 260px"
-              className="aspect-square w-full rounded-full object-cover object-top"
+              sizes="(min-width: 1024px) 340px, (min-width: 768px) 300px, 260px"
+              className="w-full rounded-3xl"
             />
           </div>
         )}

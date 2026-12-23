@@ -8,6 +8,7 @@ export const de: Dictionary = {
       "KI- und Data-Science-Studium in Pune, im letzten Studienjahr: Machine-Learning-Anwendungen für Gesundheitswesen und Finanzen. Masterstudium in Deutschland in Vorbereitung.",
   },
   nav: {
+    home: "Start",
     projects: "Projekte",
     research: "Forschung",
     experience: "Erfahrung",
