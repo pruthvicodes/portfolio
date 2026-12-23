@@ -35,16 +35,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
         {profile.photo && (
-          // The whole photo (not cropped) in a rounded frame with an orange border.
-          // The width sets the size: 260px on phones, 340px on large screens.
-          <div className="mx-auto w-[min(260px,75vw)] rounded-[2rem] border-[6px] border-accent p-2 md:w-[300px] lg:w-[340px]">
+          // The whole photo in an oval frame with an orange border. rounded-[50%] turns the
+          // tall rectangle into an oval. The width sets the size: 260px on phones, 340px on large screens.
+          <div className="mx-auto w-[min(260px,75vw)] rounded-[50%] border-[6px] border-accent p-2 md:w-[300px] lg:w-[340px]">
             <Image
               src={profile.photo.src}
               alt={profile.photo.alt[lang]}
               preload
               placeholder="blur"
               sizes="(min-width: 1024px) 340px, (min-width: 768px) 300px, 260px"
-              className="w-full rounded-3xl"
+              className="w-full rounded-[50%]"
             />
           </div>
         )}
