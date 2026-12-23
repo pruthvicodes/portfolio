@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ProjectCard } from "@/components/project-card";
 import { ButtonLink, Section, Tag, TextLink } from "@/components/ui";
@@ -160,35 +161,46 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <p key={paragraph.en}>{paragraph[lang]}</p>
             ))}
           </div>
-          <dl className="flex flex-col gap-6">
-            <div>
-              <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.education}</dt>
-              {profile.education.map((e) => (
-                <dd key={e.school} className="mt-1">
-                  <span className="font-semibold">{e.degree[lang]}</span>
-                  <br />
-                  <span className="text-muted">{e.school}</span>
-                  <br />
-                  <span className="text-muted">
-                    {e.years}
-                    {e.detail && ` · ${e.detail[lang]}`}
-                  </span>
-                </dd>
-              ))}
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.location}</dt>
-              <dd className="mt-1">{profile.location[lang]}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.languages}</dt>
-              {profile.languages.map((l) => (
-                <dd key={l.name.en} className="mt-1">
-                  {l.name[lang]} <span className="text-muted">· {l.level[lang]}</span>
-                </dd>
-              ))}
-            </div>
-          </dl>
+          <div className="flex flex-col gap-8">
+            {profile.photo && (
+              <Image
+                src={profile.photo.src}
+                alt={profile.photo.alt[lang]}
+                placeholder="blur"
+                sizes="(min-width: 768px) 240px, 200px"
+                className="w-[200px] rounded-2xl border border-line md:w-[240px]"
+              />
+            )}
+            <dl className="flex flex-col gap-6">
+              <div>
+                <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.education}</dt>
+                {profile.education.map((e) => (
+                  <dd key={e.school} className="mt-1">
+                    <span className="font-semibold">{e.degree[lang]}</span>
+                    <br />
+                    <span className="text-muted">{e.school}</span>
+                    <br />
+                    <span className="text-muted">
+                      {e.years}
+                      {e.detail && ` · ${e.detail[lang]}`}
+                    </span>
+                  </dd>
+                ))}
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.location}</dt>
+                <dd className="mt-1">{profile.location[lang]}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.languages}</dt>
+                {profile.languages.map((l) => (
+                  <dd key={l.name.en} className="mt-1">
+                    {l.name[lang]} <span className="text-muted">· {l.level[lang]}</span>
+                  </dd>
+                ))}
+              </div>
+            </dl>
+          </div>
         </div>
 
         <h3 className="mt-16 text-xl font-bold tracking-tight">{t.about.skills}</h3>

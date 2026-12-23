@@ -1,4 +1,8 @@
+import type { StaticImageData } from "next/image";
 import type { Localized } from "@/i18n/config";
+// Your photo. To change it, replace src/content/images/profile.jpg with a new file
+// of the same name. To remove it, delete the "photo" lines below.
+import profilePhoto from "./images/profile.jpg";
 
 // A skill is either a name that is the same in both languages ("Python"),
 // or one that needs translating ({ en: "Statistics", de: "Statistik" }).
@@ -19,6 +23,12 @@ export const profile = {
     en: "/cv/Prithviraj_Chavan_CV_EN.pdf",
     de: "/cv/Prithviraj_Chavan_CV_EN.pdf",
   } satisfies Localized,
+
+  // Shown in the About section. alt describes the photo for screen readers.
+  photo: {
+    src: profilePhoto,
+    alt: { en: "Portrait of Prithviraj Chavan", de: "Porträt von Prithviraj Chavan" },
+  } as { src: StaticImageData; alt: Localized } | undefined,
 
   location: { en: "Pune, India", de: "Pune, Indien" } satisfies Localized,
 
