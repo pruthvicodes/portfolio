@@ -14,12 +14,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
-  const featured = projects.find((p) => p.featured) ?? projects[0];
 
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-8 md:grid-cols-[minmax(0,1fr)_340px] md:pt-16">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:pt-16">
         <div className="flex flex-col gap-5">
           <p className="text-xs uppercase tracking-[0.08em] text-muted">{t.hero.eyebrow}</p>
           <h1 className="text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
@@ -35,7 +34,19 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </ButtonLink>
           </div>
         </div>
-        {featured && <ProjectCard project={featured} lang={lang} t={t} featured />}
+        {profile.photo && (
+          // Round photo with an orange ring. The width sets the size: 260px on phones, 360px on large screens.
+          <div className="mx-auto w-[min(260px,75vw)] rounded-full border-[6px] border-accent p-2 md:w-[300px] lg:w-[360px]">
+            <Image
+              src={profile.photo.src}
+              alt={profile.photo.alt[lang]}
+              preload
+              placeholder="blur"
+              sizes="(min-width: 1024px) 360px, (min-width: 768px) 300px, 260px"
+              className="aspect-square w-full rounded-full object-cover object-top"
+            />
+          </div>
+        )}
       </section>
 
       <Section id="projects" title={t.projects.title} intro={t.projects.intro}>
@@ -161,46 +172,35 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <p key={paragraph.en}>{paragraph[lang]}</p>
             ))}
           </div>
-          <div className="flex flex-col gap-8">
-            {profile.photo && (
-              <Image
-                src={profile.photo.src}
-                alt={profile.photo.alt[lang]}
-                placeholder="blur"
-                sizes="(min-width: 768px) 240px, 200px"
-                className="w-[200px] rounded-2xl border border-line md:w-[240px]"
-              />
-            )}
-            <dl className="flex flex-col gap-6">
-              <div>
-                <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.education}</dt>
-                {profile.education.map((e) => (
-                  <dd key={e.school} className="mt-1">
-                    <span className="font-semibold">{e.degree[lang]}</span>
-                    <br />
-                    <span className="text-muted">{e.school}</span>
-                    <br />
-                    <span className="text-muted">
-                      {e.years}
-                      {e.detail && ` · ${e.detail[lang]}`}
-                    </span>
-                  </dd>
-                ))}
-              </div>
-              <div>
-                <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.location}</dt>
-                <dd className="mt-1">{profile.location[lang]}</dd>
-              </div>
-              <div>
-                <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.languages}</dt>
-                {profile.languages.map((l) => (
-                  <dd key={l.name.en} className="mt-1">
-                    {l.name[lang]} <span className="text-muted">· {l.level[lang]}</span>
-                  </dd>
-                ))}
-              </div>
-            </dl>
-          </div>
+          <dl className="flex flex-col gap-6">
+            <div>
+              <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.education}</dt>
+              {profile.education.map((e) => (
+                <dd key={e.school} className="mt-1">
+                  <span className="font-semibold">{e.degree[lang]}</span>
+                  <br />
+                  <span className="text-muted">{e.school}</span>
+                  <br />
+                  <span className="text-muted">
+                    {e.years}
+                    {e.detail && ` · ${e.detail[lang]}`}
+                  </span>
+                </dd>
+              ))}
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.location}</dt>
+              <dd className="mt-1">{profile.location[lang]}</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-[0.08em] text-muted">{t.about.languages}</dt>
+              {profile.languages.map((l) => (
+                <dd key={l.name.en} className="mt-1">
+                  {l.name[lang]} <span className="text-muted">· {l.level[lang]}</span>
+                </dd>
+              ))}
+            </div>
+          </dl>
         </div>
 
         <h3 className="mt-16 text-xl font-bold tracking-tight">{t.about.skills}</h3>
